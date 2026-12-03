@@ -42,5 +42,22 @@ int main() {
   } catch (const std::invalid_argument&) {
     std::cout << "PASS: negative weight rejected\n";
   }
+  std::cout << "\nConnected Graph Test\n";
+  std::cout << "Expected: true\n";
+  std::cout << "Actual: "
+	    << std::boolalpha
+	    << graph.isConnected() << "\n";
+  //add an isolated vertex to disconnect the graph
+  graph.addVertex("F");
+  std::cout << "\nDisconnected Graph Test\n";
+  std::cout << "Expected: false\n";
+  std::cout << "actual: "
+	    << graph.isConnected() << "\n";
+  graph.addEdge("E", "F", 2);
+		std::cout << "\nReconnected Graph Test\n";
+		std::cout << "expected: true\n";
+		std::cout << "actual: "
+			  << graph.isConnected() << "\n";
+	  
   return 0;
 }

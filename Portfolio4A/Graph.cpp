@@ -86,3 +86,11 @@ std::vector<std::string> Graph::dfs(
   return order;
 }
     
+//checks if every vertex is reachable from 1 starting vertex or not
+bool Graph::isConnected() const {
+  if (adjacency.empty()) {
+    return true;
+  }
+  std::string start = adjacency.begin()->first;
+  return bfs(start).size() == adjacency.size();
+}
