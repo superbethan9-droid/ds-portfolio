@@ -58,6 +58,16 @@ int main() {
 		std::cout << "expected: true\n";
 		std::cout << "actual: "
 			  << graph.isConnected() << "\n";
+		std::cout << "\nDijkstra Shortest Distance Test\n";
+		std::cout << "starting vertex: A\n";
+		auto distances = graph.dijkstra("A");
+		std::cout << "Vertex  Expected  Actual\n";
+		std::cout << "A       0         " << distances.at("A") << "\n";
+		std::cout << "B       2         " << distances.at("B") << "\n";
+		std::cout << "C       4         " << distances.at("C") << "\n";
+		std::cout << "D       5         " << distances.at("D") << "\n";
+		std::cout << "E       5         " << distances.at("E") << "\n";
+		std::cout << "F       7         " << distances.at("F") << "\n";
 	  
   return 0;
 }

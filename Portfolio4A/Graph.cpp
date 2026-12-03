@@ -2,6 +2,9 @@
 #include <stdexcept>
 #include <queue>
 #include <unordered_set>
+#include "MinHeap.h"
+#include <limits>
+#include <utility>
 
 
 //adds a vertex without overwriting the existing edges
@@ -93,4 +96,53 @@ bool Graph::isConnected() const {
   }
   std::string start = adjacency.begin()->first;
   return bfs(start).size() == adjacency.size();
+}
+
+//finds the shortest distance form the start to every vertex
+std::unordered_map<std::string, int> Graph::dijkstra(
+						     const std::string& start) const {
+  std::unordered_map<std::string, int> distances;
+  std::unordered_map<std::string, long long> best;
+  const int INF=std::numeric_limits<int>::max();
+
+  //return a empty map if the starting vertex doesn exist
+  if (adjacency.find(start) ==adjacency.end()) {
+    return distances;
+  }
+  //initialize all vertices as unreachable
+  for (const auto& vertex : adjacency) {
+    distances[vertex.first]=INF;
+  }
+  //store distance first so that the heap prioritizes smaller distances
+  MinHeap<std::pair<long long, std::string>> pending;
+  best[start] = 0;
+  pending.insert({0, start});
+  while (!pending.isEmpty()) {
+    auto current=pending.extractMin();
+    long long currentDistance=current.first;
+    std::string currentVertex=current.second;
+
+    //ignore the outdated heap entries
+    if (currentDistance !=best.at(currentVertex)) {
+      continue;
+    }
+    //check if each neighboring vertex has a shorter path
+    for (const Edge& edge : adjacency.at(currentVertex)) {
+      long long newDistance = currentDistance + edge.weight;
+      if (best.find(edge.to) == best.end() ||
+        newDistance < best.at(edge.to)) {
+        best[edge.to] = newDistance;
+        pending.insert({newDistance, edge.to});
+      }
+    }
+  }
+  //convert distances to the required integer return type
+  for (const auto& vertex : best) {
+    if (vertex.second >=INF) {
+      throw std::overflow_error("distance is too large");
+    }
+    distances[vertex.first] =
+      static_cast<int>(vertex.second);
+  }
+  return distances;
 }

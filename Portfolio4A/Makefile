@@ -3,7 +3,7 @@ CXXFLAGS = -Wall -Wextra -std=c++17 -g
 
 all: main
 
-main: main.cpp Graph.cpp Graph.h
+main: main.cpp Graph.cpp Graph.h MinHeap.h
 	$(CXX) $(CXXFLAGS) main.cpp Graph.cpp -o main
 
 run: main
