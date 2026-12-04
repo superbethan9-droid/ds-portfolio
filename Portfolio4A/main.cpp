@@ -1,6 +1,7 @@
 #include "Graph.h"
 #include <iostream>
 #include <stdexcept>
+#include "MergeSort.h"
 
 
 //shows the traversal order
@@ -68,6 +69,25 @@ int main() {
 		std::cout << "D       5         " << distances.at("D") << "\n";
 		std::cout << "E       5         " << distances.at("E") << "\n";
 		std::cout << "F       7         " << distances.at("F") << "\n";
-	  
+    
+		std::cout << "\nMerge sort integer test\n";
+		std::vector<int> numbers = {8, 3, 5, 1, 9, 2, 3};
+		mergeSort(numbers);
+		std::cout << "Expected: 1 2 3 3 5 8 9\n";
+		std::cout << "Actual:   ";
+
+		for (int number : numbers) {
+		  std::cout << number << " ";
+		}
+		std::cout << "\n";
+		std::cout << "\nMerge Sort String Test\n";
+		std::vector<std::string> names = {
+		  "David", "Charlie", "Alice", "Bob"
+		};
+		mergeSort(names);
+		std::cout << "Expected: Alice Bob Charlie David\n";
+		std::cout << "Actual:   ";
+		printOrder(names);
+  	  
   return 0;
 }
