@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdexcept>
 #include "MergeSort.h"
+#include <limits>
 
 
 //shows the traversal order
@@ -88,6 +89,63 @@ int main() {
 		std::cout << "Expected: Alice Bob Charlie David\n";
 		std::cout << "Actual:   ";
 		printOrder(names);
+		std::cout << "\n==== Final Edge Case tests ====\n";
+		int failed=0;
+		//shows whether each additional test is passed
+		auto check=[&] (const std::string& name, bool passed) {
+		  std::cout << name << ": "
+			    << (passed ? "PASS" : "FAIL") << "\n";
+		  if (!passed) {
+		    ++failed;
+		  }
+		};
+		Graph emptyGraph;
+		check("empty graph connectivity",
+		      emptyGraph.isConnected());
+		check("Missing BFS starting vertex",
+		      graph.bfs("Unknown").empty());
+
+		check("Missing DFS starting vertex",
+		      graph.dfs("Unknown").empty());
+		check("Missing Dijkstra starting vertex",
+		      graph.dijkstra("Unknown").empty());
+		Graph testGraph;
+		testGraph.addEdge("A", "B", 10);
+		testGraph.addEdge("A", "C", 2);
+		testGraph.addEdge("C", "B", 1);
+		testGraph.addEdge("B", "D", 0);
+		testGraph.addVertex("F");
+		auto testDistances = testGraph.dijkstra("A");
+		check("Alternative shortest path",
+		      testDistances.at("B") ==3);
+		check("zero weight edge",
+		      testDistances.at("D") == 3);
+		check("unreachable vertex",
+		      testDistances.at("F") ==
+		      std::numeric_limits<int>::max());
+		check("undirected edge traversal",
+		      testGraph.dijkstra("D").at("A") == 3);
+		testGraph.addVertex("A");
+		check("Duplicate vertex preserves edges",
+		      testGraph.dijkstra("A").at("B") == 3);
+		std::vector<int> empty;
+		mergeSort(empty);
+		check("Empty vector sorting", empty.empty());
+		std::vector<int> single = {5};
+		mergeSort(single);
+		check("single element sorting",
+		      single == std::vector<int>{5});
+		std::vector<int> reversed = {5, 4, 3, 2, 1};
+		mergeSort(reversed);
+		check("reverse order sorting",
+		      reversed == std::vector<int>{1, 2, 3, 4, 5});
+		std::cout << "\nFailed edge case tests: "
+			  << failed << "\n";
+		if (failed != 0) {
+		  return 1;
+		}
+
+
   	  
   return 0;
 }
