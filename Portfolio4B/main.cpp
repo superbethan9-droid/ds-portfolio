@@ -68,6 +68,31 @@ int main() {
   std::cout << "Actual:   "
 	    << result.found << "\n";
 
+  std::cout << "\nNearest Buildings Test\n";
+  std::cout << "Starting building: Library\n";
+  std::cout << "Number requested: 4\n";
+  auto closest = campus.nearest("Library", 4);
+
+  std::cout << "Expected: StudentCenter Admin Dining Science\n";
+  std::cout << "Actual:   ";
+  for (const std::string& name : closest) {
+    std::cout << name << " ";
+  }
+  std::cout << "\n";
+  std::cout << "\nNearest Large k Test\n";
+  std::cout << "Expected count: 9\n";
+  std::cout << "Actual count:   "
+            << campus.nearest("Library", 20).size() << "\n";
+
+  std::cout << "\nNearest Zero k Test\n";
+  std::cout << "Expected count: 0\n";
+  std::cout << "Actual count:   "
+            << campus.nearest("Library", 0).size() << "\n";
+  std::cout << "\nNearest Invalid Building Test\n";
+  std::cout << "Expected count: 0\n";
+  std::cout << "Actual count:   "
+            << campus.nearest("Unknown", 4).size() << "\n";
+
   return 0;
 }
     

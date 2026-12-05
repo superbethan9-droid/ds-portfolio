@@ -3,6 +3,11 @@
 #include <stdexcept>
 #include <unordered_set>
 #include <limits>
+#include "MergeSort.h"
+#include <utility>
+
+
+
 
 //loads buildings and weighted paths from a text file
 void CampusMap::loadFromFile(
@@ -102,5 +107,32 @@ RouteResult CampusMap::route(
   return result;
 }
 
+//returns the k closest to reachable buildings
+std::vector<std::string> CampusMap::nearest(
+					    const std::string& from, int k) const {
+  std::vector<std::string> result;
+  if (k<=0) {
+    return result;
+  }
+  auto distances= graph.dijkstra(from);
+  std::vector<std::pair<int, std::string>> ranked;
+  //exclude the starting building and unreachable buildings
+  for (const auto& entry : distances) {
+    if (entry.first != from &&
+      entry.second != std::numeric_limits<int>::max()) {
+      ranked.push_back({entry.second, entry.first});
+    }
+  }
+  //reuse the merge sort from 4A
+  mergeSort(ranked);
+  //return up to k closest buildings
+  for (std::size_t i=0;
+       i<ranked.size() && i<static_cast<std::size_t>(k);
+       ++i) {
+    result.push_back(ranked[i].second);
+  }
+  return result;
+}
 
+    
   
