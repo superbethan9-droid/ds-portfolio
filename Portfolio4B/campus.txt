@@ -1,0 +1,26 @@
+10 15
+Library
+Science
+Admin
+StudentCenter
+Engineering
+Gym
+Parking
+Dining
+DormA
+DormB
+Library Science 4
+Library Admin 3
+Library StudentCenter 2
+Science Engineering 3
+Science Gym 6
+Admin Parking 4
+Admin Dining 5
+StudentCenter Dining 2
+StudentCenter Gym 5
+Dining DormA 3
+Dining DormB 4
+Gym DormA 2
+Gym Engineering 4
+DormA DormB 2
+Parking Engineering 6
