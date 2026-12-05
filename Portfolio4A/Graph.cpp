@@ -101,6 +101,15 @@ bool Graph::isConnected() const {
 //finds the shortest distance form the start to every vertex
 std::unordered_map<std::string, int> Graph::dijkstra(
 						     const std::string& start) const {
+  std::unordered_map<std::string, std::string> predecessors;
+  return dijkstra(start, predecessors);
+}
+//calculates the shortest distances and tracks the predecessors
+std::unordered_map<std::string, int> Graph::dijkstra(
+						     const std::string& start,
+						     std::unordered_map<std::string, std::string>& predecessors) const {
+  predecessors.clear();
+    
   std::unordered_map<std::string, int> distances;
   std::unordered_map<std::string, long long> best;
   const int INF=std::numeric_limits<int>::max();
@@ -132,6 +141,9 @@ std::unordered_map<std::string, int> Graph::dijkstra(
       if (best.find(edge.to) == best.end() ||
         newDistance < best.at(edge.to)) {
         best[edge.to] = newDistance;
+	//remembers the previous vertex on the shortest path
+	predecessors[edge.to]=currentVertex;
+	
         pending.insert({newDistance, edge.to});
       }
     }

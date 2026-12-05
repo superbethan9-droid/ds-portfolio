@@ -24,6 +24,10 @@ class Graph {
 			       const std::string& start) const;
   std::unordered_map<std::string, int> dijkstra(
 						const std::string& start) const;
+  std::unordered_map<std::string, int> dijkstra(
+						const std::string& start,
+						std::unordered_map<std::string, std::string>& predecessors) const;
+  
   bool isConnected() const;
 };
 

@@ -2,6 +2,7 @@
 #include <fstream>
 #include <stdexcept>
 #include <unordered_set>
+#include <limits>
 
 //loads buildings and weighted paths from a text file
 void CampusMap::loadFromFile(
@@ -65,3 +66,41 @@ std::vector<std::string> CampusMap::reachable(
 bool CampusMap::isFullyConnected() const {
   return graph.isConnected();
 }
+
+//finds the shortest route between 2 campus buildings
+RouteResult CampusMap::route(
+			     const std::string& from,
+			     const std::string& to) {
+  RouteResult result= {{}, 0, false};
+  std::unordered_map<std::string, std::string> predecessors;
+  auto distances =graph.dijkstra(from, predecessors);
+
+  //check for missing or unreachable buildings
+  if (distances.find(to) ==distances.end() ||
+      distances.at(to) ==std::numeric_limits<int>::max()) {
+    return result;
+  }
+  std::vector<std::string> reversedPath;
+  std::string current=to;
+
+  //follow the predecessors backwards to the starting building
+  while (current != from) {
+    reversedPath.push_back(current);
+    if (predecessors.find(current) == predecessors.end()) {
+      return result;
+    }
+    current = predecessors.at(current);
+  }
+  reversedPath.push_back(from);
+
+  //store the path in the right travel order
+  result.path.assign(reversedPath.rbegin(),
+		     reversedPath.rend());
+  result.totalDistance=distances.at(to);
+  result.found=true;
+
+  return result;
+}
+
+
+  
